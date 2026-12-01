@@ -1,5 +1,3 @@
-
-/* Estilos Gerais */
 :root {
     --cor-fundo: #eabfc4;
     --cor-destaque: #c88e80;
@@ -13,10 +11,6 @@
 
     --fonte-titulo: 'Playfair Display', serif;
     --fonte-corpo: 'Montserrat', sans-serif;
-    --cor-botao-reserva: #B8145A;
-    --cor-footer-bg: #C78370;
-    --cor-footer-title: #F7D66B;
-    --cor-linha-footer: #B8145A;
 }
 
 * {
@@ -38,44 +32,38 @@ body {
 
 /* CABEÇALHO */
 
-/* Cabeçalho */
 .cabecalho {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     width: 100%;
-    
+    min-height: 100px;
+
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    background-color: #eabfc4;
-    border-radius: 20px;
-    padding: 12px 25px;
-    border: 0.5px solid #ffffff;
-    }
-.logoprin{
-    height: 100px;
-    width: auto;
-    max-width: 100px;
+
+    background-color: var(--cor-fundo);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 0 0 20px 20px;
+
+    padding: 10px 5%;
+
+    box-shadow: 0 4px 15px rgba(120,60,70,0.08);
 }
 
 .logo {
     display: flex;
-    flex-direction: column;
-    line-height: 1;
+    align-items: center;
 }
 
-.logo h1 {
-    font-family: var(--fonte-titulo);
-    font-size: 32px;
-    font-weight: 600;
-}
-
-.logo span {
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 4px;
+.logoprin {
+    height: 85px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
 }
 
 /* NAVEGAÇÃO */
@@ -94,17 +82,25 @@ body {
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    transition: 0.3s;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.navegacao ul li a:hover {
+    color: var(--cor-rosa);
 }
 
 .navegacao ul li span {
     opacity: 0.5;
+    font-size: 15px;
 }
 
 .botao-agende {
     background-color: var(--cor-destaque);
     padding: 12px 25px;
     border-radius: 30px;
+    display: inline-block;
+    transition: 0.3s ease;
 }
 
 .botao-agende:hover {
@@ -114,90 +110,58 @@ body {
 
 /* MENU MOBILE */
 
-/* Botão do Menu Mobile */
 .botao-menu {
     display: none;
     font-size: 30px;
     cursor: pointer;
     user-select: none;
+    color: white;
 }
+
+/* ÁREA PRINCIPAL */
+
+main {
+    width: 100%;
+}
+
 .principal {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 5%;
-    min-height: 80vh;
-    position: relative;
-    }
 
-    .texto-principal {
-    width: 50%;
-    z-index: 2;
-    }
-    
-    .texto-principal h2 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    line-height: 1.1;
-    margin-bottom: 30px;
-    }
-    
- 
-    
-    .imagem-principal img {
+    width: 100%;
+    min-height: auto;
+
+    padding: 125px 5% 45px;
+}
+
+/* IMAGEM PRINCIPAL */
+
+.imagem-principal {
+    width: 100%;
+    max-width: 1100px;
+    mask-image: radial-gradient(ellipse, black 50%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.imagem-principal img {
+    display: block;
+
     width: 100%;
     height: auto;
-    max-width: none;
+
+    max-width: 100%;
     object-fit: contain;
-        -webkit-mask-image:
-          linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-          linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-        mask-composite: intersect;
-      }
-    
-    
-.topo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    height: 400px;
-    position: relative;
+    object-position: center;
 }
 
-.caixa-imagen-atras{
-    width: 100%;
-    height: 400px;
-    overflow: hidden;
-    object-fit: contain;
-    object-position: top center;
-    display: block;
-}
-.caixa-imagen-unha-e-cabelo{
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-.caixa-titulo {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: var(--cor-destaque);
-    padding: 10px 40px;
-    border-radius: 50px;
-    white-space: nowrap;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-.caixa-titulo h1 {
-    font-family: var(--fonte-corpo);
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    font-weight: 700;
-}
+/* SEÇÕES DE SERVIÇOS */
+
 .secao-servico {
     padding: 45px 5%;
     width: 100%;
@@ -206,15 +170,20 @@ body {
 
 .titulo-secao {
     font-family: var(--fonte-titulo);
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    margin-bottom: 20px;
-    text-align: left;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 40px;
     text-transform: uppercase;
+    color: var(--cor-rosa);
 }
+
+/* GRADE DE SERVIÇOS */
+
 .grade-servicos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+
     width: 100%;
     max-width: 1250px;
 
@@ -235,8 +204,22 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
+
+.cartao:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* FOTOS DOS SERVIÇOS */
 
 .foto-servico {
     width: 100%;
@@ -246,7 +229,6 @@ body {
     overflow: hidden;
 
     background-color: var(--cor-placeholder);
-    height: 400px;
 }
 
 .foto-servico img {
@@ -268,71 +250,19 @@ body {
 /* NOMES DOS SERVIÇOS */
 
 .cartao p {
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: 800;
+    font-size: 1.15rem;
     text-align: center;
-    margin-bottom: 5px;
+    color: white;
+    padding: 5px;
 }
 
-@media (max-width: 1024px) {
-    .grade-servicos {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .botao-menu {
-        display: block;
-    }
-
-    .navegacao {
-        position: static;
-    }
-
-    .navegacao ul {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: var(--cor-destaque);
-        padding: 20px 0;
-        gap: 20px;
-        z-index: 99;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    }
-
-    .navegacao ul.ativo {
-        display: flex;
-    }
-
-    .navegacao ul li span { 
-        display: none; 
-    }
-
-    .topo {
-        height: 250px;
-    }
-
-    .caixa-titulo {
-        padding: 8px 25px;
-    }
-
-    .grade-servicos {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .cartao p {
-        font-size: 0.85rem;
-    }
-}
 /* RODAPÉ */
 
 .rodape {
-    background: #C78370;
-    color: white;
+    background-color: var(--cor-footer);
+    color: var(--cor-footer-texto);
+
     padding: 45px 5% 20px;
 
     border-top: 3px solid #e2bdc3;
@@ -345,7 +275,6 @@ body {
 
     gap: 35px;
     padding-bottom: 25px;
-    flex-wrap: wrap;
 }
 
 /* LOGO */
@@ -365,7 +294,7 @@ body {
 
 .rodape-navegacao h3,
 .rodape-contatos h3 {
-    color: #F7D66B;
+    color: var(--cor-rosa);
     font-size: 22px;
     margin-bottom: 20px;
 }
@@ -388,15 +317,17 @@ body {
     position: relative;
 }
 
-/* ANIMAÇÃO DOS LINKS */
 .rodape-navegacao a::after {
     content: "";
+
     position: absolute;
     bottom: -5px;
     left: 0;
+
     width: 0;
-    height: 3px;
-    background: #B8145A;
+    height: 2px;
+
+    background-color: var(--cor-rosa);
     transition: width 0.3s ease;
 }
 
@@ -404,10 +335,12 @@ body {
     width: 100%;
 }
 
-/* CONTATOS E LINHA VERTICAL */
+/* CONTATOS */
+
 .rodape-contatos {
     position: relative;
     padding-left: 35px;
+
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -415,70 +348,224 @@ body {
 
 .rodape-contatos::before {
     content: "";
+
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
+
     width: 3px;
-    background: #B8145A;
+    background-color: var(--cor-rosa);
 }
 
 /* ÍCONES */
+
 .rodape-icones {
     display: flex;
+    align-items: center;
     gap: 12px;
 }
 
 .rodape-icones a {
     width: 42px;
     height: 42px;
-    border: 2px solid white;
+
+    border: 2px solid var(--cor-footer-texto);
     border-radius: 10px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     transition: 0.3s ease;
     flex-shrink: 0;
 }
 
 .rodape-icones img {
-    width: 35px;
-    height: 35px;
+    width: 25px;
+    height: 25px;
     object-fit: contain;
 }
 
-/* ANIMAÇÃO DOS ÍCONES */
 .rodape-icones a:hover {
-    transform: translateY(-8px) scale(1.08);
-    background: #B8145A;
-    border-color: #B8145A;
+    transform: translateY(-5px);
+    background-color: #e6b89c;
+    border-color: var(--cor-rosa);
 }
 
-/* LINHA HORIZONTAL */
+/* LINHA DO RODAPÉ */
+
 .rodape-linha {
     width: 100%;
-    height: 3px;
-    background: #B8145A;
-    margin-bottom: 15px;
+    height: 2px;
+
+    background-color: var(--cor-footer-linha);
+    margin: 15px 0;
 }
 
 /* DIREITOS AUTORAIS */
+
 .rodape-direitos {
     text-align: center;
-    font-size: 10px;
-    font-weight: bold;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.7;
+
+    color: var(--cor-footer-texto);
 }
 
 .rodape-direitos p {
     margin: 8px 0;
 }
 
-/* CELULAR */
-@media (max-width: 700px) {
+/* NOTEBOOKS E TELAS MÉDIAS */
+
+@media (max-width: 1100px) {
+
+    .cabecalho {
+        padding: 10px 3%;
+    }
+
+    .navegacao ul {
+        gap: 12px;
+    }
+
+    .navegacao ul li a {
+        font-size: 13px;
+    }
+
+    .grade-servicos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 800px;
+    }
+
+    .foto-servico {
+        height: 250px;
+    }
+
+    .rodape-conteudo {
+        gap: 20px;
+    }
+}
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+
+    .cabecalho {
+        min-height: 80px;
+        padding: 8px 5%;
+        border-radius: 0 0 15px 15px;
+    }
+
+    .logoprin {
+        height: 65px;
+        max-width: 120px;
+    }
+
+    .botao-menu {
+        display: block;
+        font-size: 30px;
+    }
+
+    .navegacao {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background-color: var(--cor-destaque);
+
+        display: none;
+        padding: 20px 0;
+
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        border-radius: 0 0 15px 15px;
+    }
+
+    .navegacao.ativo {
+        display: block;
+    }
+
+    .navegacao ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 22px;
+        width: 100%;
+    }
+
+    .navegacao ul li span {
+        display: none;
+    }
+
+    .navegacao ul li a {
+        font-size: 15px;
+        color: white;
+    }
+
+    /* IMAGEM PRINCIPAL */
+
+    .principal {
+        padding: 100px 5% 35px;
+        min-height: auto;
+    }
+
+    .imagem-principal {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .imagem-principal img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* SERVIÇOS */
+
+    .secao-servico {
+        padding: 35px 5%;
+    }
+
+    .titulo-secao {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .grade-servicos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        width: 100%;
+    }
+
+    .cartao {
+        padding: 8px;
+        border-radius: 14px;
+    }
+
+    .foto-servico {
+        height: 220px;
+        border-radius: 10px;
+    }
+
+    .cartao p {
+        font-size: 1rem;
+    }
+
+    /* RODAPÉ */
+
+    .rodape {
+        padding: 35px 6% 20px;
+    }
 
     .rodape-conteudo {
         flex-wrap: wrap;
-        gap: 25px 15px;
+        gap: 30px 15px;
     }
 
     .rodape-logo {
@@ -490,77 +577,125 @@ body {
         width: 160px;
     }
 
-    .rodape-navegacao {
+    .rodape-navegacao,
+    .rodape-contatos {
         flex: 1;
         min-width: 0;
     }
 
     .rodape-contatos {
-        padding-left: 20px;
+        padding-left: 18px;
     }
 
     .rodape-navegacao h3,
     .rodape-contatos h3 {
-        font-size: 19px;
+        font-size: 18px;
+    }
+
+    .rodape-navegacao a {
+        font-size: 12px;
     }
 
     .rodape-icones {
         gap: 8px;
+        flex-wrap: wrap;
     }
 
     .rodape-icones a {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
     }
 
     .rodape-icones img {
-        width: 23px;
-        height: 23px;
+        width: 22px;
+        height: 22px;
     }
 
     .rodape-direitos {
         font-size: 9px;
     }
-       /* CABEÇALHO */
-       .cabecalho {
-        padding: 15px 5%;
-        flex-direction: row;
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 480px) {
+
+    .principal {
+        padding-top: 95px;
+        padding-bottom: 25px;
     }
 
-    .logoprin {
-        height: 75px;
+    .imagem-principal {
+        max-width: 100%;
     }
 
-    .botao-menu {
-        display: block;
-        color: white;
+    .titulo-secao {
+        font-size: 1.8rem;
     }
 
-    .navegacao {
-        position: absolute;
-        top: 100%;
-        left: 0;
+    .grade-servicos {
+        gap: 12px;
+    }
+
+    .cartao {
+        padding: 7px;
+    }
+
+    .foto-servico {
+        height: 170px;
+    }
+
+    .cartao p {
+        font-size: 0.9rem;
+    }
+
+    .rodape-navegacao h3,
+    .rodape-contatos h3 {
+        font-size: 16px;
+    }
+
+    .rodape-navegacao a {
+        font-size: 11px;
+    }
+
+    .rodape-icones {
+        gap: 5px;
+    }
+
+    .rodape-icones a {
+        width: 32px;
+        height: 32px;
+    }
+
+    .rodape-icones img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .rodape-direitos {
+        font-size: 8px;
+    }
+}
+
+/* CELULARES MUITO ESTREITOS */
+
+@media (max-width: 340px) {
+
+    .grade-servicos {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao {
         width: 100%;
-        background-color: #C78370;
-        display: none;
-        padding: 20px 0;
+        max-width: 280px;
+        margin: 0 auto;
     }
 
-    .navegacao.ativo {
-        display: block;
+    .foto-servico {
+        height: 220px;
     }
 
-    .navegacao ul {
-        flex-direction: column;
-        gap: 20px;
+    .titulo-secao {
+        font-size: 1.6rem;
     }
-
-    .navegacao ul li span {
-        display: none;
-    }
-
-    .navegacao ul li a {
-        font-size: 14px;
-    }
-
 }
